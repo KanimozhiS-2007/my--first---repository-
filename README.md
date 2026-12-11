@@ -29,7 +29,7 @@ Section 6: More context is not always better
 
 I answered Ticket 1 twice, first with all five policies (hits = CHUNKS) and then with only POL-01. To run this cell, I added POLICY_BY_ID = {c["id"]: c for c in CHUNKS}. Both answers correctly stated the 100% refund, the 14 calendar days, the original payment method, and the 5 business days. The all-five answer also added a vague line, "follow the reporting process as outlined", which the policy does not describe. In this run, the extra policies did not cause a factual error, and since it was only one run, it does not prove that extra context causes errors.
 
-Day-03 Tool Calling and Model Context Protocol
+Day-04 Tool Calling and Model Context Protocol
 
 LLM + MCP Support Assistant
 
