@@ -28,3 +28,42 @@ I checked three claims against the policy text. The Ticket 1 keyword answer at T
 Section 6: More context is not always better
 
 I answered Ticket 1 twice, first with all five policies (hits = CHUNKS) and then with only POL-01. To run this cell, I added POLICY_BY_ID = {c["id"]: c for c in CHUNKS}. Both answers correctly stated the 100% refund, the 14 calendar days, the original payment method, and the 5 business days. The all-five answer also added a vague line, "follow the reporting process as outlined", which the policy does not describe. In this run, the extra policies did not cause a factual error, and since it was only one run, it does not prove that extra context causes errors.
+
+Day-03 Tool Calling and Model Context Protocol
+
+LLM + MCP Support Assistant
+
+About this project
+
+In this project, I built a customer support assistant. It uses an AI model and MCP tools. I worked on it in a Jupyter notebook.
+
+The assistant helps with refund and account questions for a made-up company called AcmeCloud. All the data is fake.
+
+What I used
+
+* Python and Jupyter Notebook
+* Qwen2.5 model (3B on GPU, 1.5B on CPU)
+* MCP (Model Context Protocol)
+* transformers, torch and jsonschema
+
+What I did
+
+1. I tested the model without tools. It could not know the real refund status, so it should not guess.
+2. I added function calling. The model asks for a tool, and my code runs it.
+3. I built an MCP server called acme_server.py. It has tools, a resource and a prompt.
+4. I connected the notebook to the server using stdio.
+5. I found the tools through MCP and called one directly, without the model.
+6. I let the model use the found tools with the same assistant code.
+
+How it works
+
+1. A user asks a question.
+2. The model asks for a tool.
+3. My code checks the request.
+4. My code decides if the tool is allowed.
+5. The tool runs on the MCP server.
+6. The model reads the result and answers.
+
+Tools
+ get_refund_status looks up a refund.
+ unlock_account unlocks a customer account.
